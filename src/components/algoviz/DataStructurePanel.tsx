@@ -2,12 +2,28 @@
 'use client';
 
 import { CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { DataStructure, ArrayData } from '@/types';
+import { DataStructure, ArrayData, TreeData, LinkedListData } from '@/types';
 import { AnimatePresence, motion } from 'framer-motion';
+import React, { useMemo } from 'react';
+import ReactFlow, { MiniMap, Controls, Background, Edge, Node } from 'reactflow';
+import 'reactflow/dist/style.css';
 
 interface DataStructurePanelProps {
   dataStructures: DataStructure[];
 }
+
+const nodeTypes = {
+    custom: (props: any) => (
+      <div className={`px-4 py-2 shadow-md rounded-md ${props.data.highlighted ? 'bg-primary text-primary-foreground' : 'bg-card border'}`}>
+        {props.data.label}
+      </div>
+    ),
+  };
+  
+  const edgeStyles = {
+      animated: true,
+      style: { stroke: 'hsl(var(--primary))' },
+  };
 
 export function DataStructurePanel({ dataStructures }: DataStructurePanelProps) {
   return (
@@ -16,11 +32,17 @@ export function DataStructurePanel({ dataStructures }: DataStructurePanelProps) 
         <CardTitle>Data Structures</CardTitle>
         <CardDescription>Live view of data structures</CardDescription>
       </CardHeader>
-      <CardContent className="flex-1 flex flex-col items-center justify-center p-4 min-h-[200px] overflow-hidden">
+      <CardContent className="flex-1 flex flex-col items-center justify-center p-0 min-h-[200px] overflow-hidden">
         {dataStructures.length > 0 ? (
           dataStructures.map((ds, index) => {
             if (ds.type === 'array') {
               return <ArrayVisualizer key={index} data={ds} />;
+            }
+            if (ds.type === 'tree') {
+                return <TreeVisualizer key={index} data={ds} />;
+            }
+            if (ds.type === 'linked-list') {
+                return <LinkedListVisualizer key={index} data={ds} />;
             }
             return <p key={index}>Unsupported data structure: {ds.type}</p>;
           })
@@ -68,5 +90,57 @@ function ArrayVisualizer({ data }: { data: ArrayData }) {
         </div>
       </div>
     );
-  }
-  
+}
+
+function TreeVisualizer({ data }: { data: TreeData }) {
+    const { nodes, edges } = useMemo(() => {
+        const flowNodes: Node[] = data.nodes.map(node => ({
+            id: node.id,
+            data: { label: node.label || node.value, highlighted: node.highlighted },
+            position: { x: 0, y: 0 }, // Position will be calculated by layouting algorithm
+            type: 'custom',
+        }));
+        const flowEdges: Edge[] = data.edges.map(edge => ({...edge, ...edgeStyles}));
+        return { nodes: flowNodes, edges: flowEdges };
+    }, [data]);
+    
+    return (
+        <ReactFlow
+            nodes={nodes}
+            edges={edges}
+            nodeTypes={nodeTypes}
+            fitView
+            className="bg-transparent"
+        >
+            <MiniMap style={{backgroundColor: 'hsl(var(--background))'}}/>
+            <Controls />
+            <Background />
+        </ReactFlow>
+    );
+}
+
+function LinkedListVisualizer({ data }: { data: LinkedListData }) {
+    const { nodes, edges } = useMemo(() => {
+        const flowNodes: Node[] = data.nodes.map((node, i) => ({
+            id: node.id,
+            data: { label: String(node.value), highlighted: node.highlighted },
+            position: { x: i * 150, y: 50 },
+            type: 'custom',
+        }));
+        const flowEdges: Edge[] = data.edges.map(edge => ({ ...edge, ...edgeStyles, animated: true }));
+        return { nodes: flowNodes, edges: flowEdges };
+    }, [data]);
+
+    return (
+        <ReactFlow
+            nodes={nodes}
+            edges={edges}
+            nodeTypes={nodeTypes}
+            fitView
+            className="bg-transparent"
+        >
+            <Controls />
+            <Background />
+        </ReactFlow>
+    );
+}

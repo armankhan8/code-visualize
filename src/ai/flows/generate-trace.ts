@@ -48,7 +48,44 @@ const ArrayDataSchema = z.object({
     elements: z.array(ArrayElementSchema),
 });
 
-const DataStructureSchema = ArrayDataSchema;
+const TreeNodeSchema = z.object({
+    id: z.string().describe("A unique identifier for the node."),
+    value: z.union([z.string(), z.number()]).describe("The value of the node."),
+    label: z.string().optional().describe("A display label for the node."),
+    highlighted: z.boolean().describe("Whether this node should be visually highlighted."),
+    children: z.array(z.string()).optional().describe("An array of child node IDs."),
+});
+
+const TreeDataSchema = z.object({
+    type: z.literal('tree'),
+    name: z.string().describe("The name of the tree structure (e.g., 'Recursive Call Tree')."),
+    nodes: z.array(TreeNodeSchema),
+    edges: z.array(z.object({
+        id: z.string(),
+        source: z.string().describe("The ID of the source node."),
+        target: z.string().describe("The ID of the target node."),
+    })),
+});
+
+const LinkedListNodeSchema = z.object({
+    id: z.string().describe("A unique identifier for the node."),
+    value: z.union([z.string(), z.number()]).describe("The value of the node."),
+    highlighted: z.boolean().describe("Whether this node should be visually highlighted."),
+});
+
+const LinkedListDataSchema = z.object({
+    type: z.literal('linked-list'),
+    name: z.string().describe("The name of the linked list variable."),
+    nodes: z.array(LinkedListNodeSchema),
+    edges: z.array(z.object({
+        id: z.string(),
+        source: z.string().describe("The ID of the source node."),
+        target: z.string().describe("The ID of the target node."),
+    })),
+});
+
+
+const DataStructureSchema = z.union([ArrayDataSchema, TreeDataSchema, LinkedListDataSchema]);
 
 
 const ExecutionStepSchema = z.object({
@@ -95,7 +132,24 @@ For each step, provide:
 - \`variables\`: An object representing the current state of all variables in scope.
 - \`callStack\`: An array of objects representing the call stack. Each frame must have a unique \`id\`, \`functionName\`, and \`args\`. Include \`returnValue\` when a function is about to return.
 - \`visualization\`: An object for the UI. The \`message\` should be a short, simple, and clear explanation of what is happening in the current step, as if explaining to a complete beginner. The \`stack\` should represent the conceptual stack for the algorithm (e.g., showing operations for recursion).
-- \`dataStructures\`: An array representing the state of important data structures. For now, focus on arrays. If an array is being manipulated, include its state here. Each element in the array needs a unique 'id' (its value or index is a good choice), its 'value', and a 'highlighted' flag.
+- \`dataStructures\`: An array representing the state of important data structures. For recursive functions, generate a 'tree' structure representing the call tree. For arrays, linked lists, or other data structures, represent their state at each step.
+
+For a Tree data structure (like a recursive call tree):
+- \`type\`: "tree"
+- \`name\`: A descriptive name like "Recursive Call Tree".
+- \`nodes\`: An array of all nodes created so far. Each node has a unique \`id\`, a \`value\`, and a \`highlighted\` status.
+- \`edges\`: An array of all edges created so far, connecting nodes by their IDs (\`source\` to \`target\`).
+
+For an Array data structure:
+- \`type\`: "array"
+- \`name\`: The name of the array variable.
+- \`elements\`: An array where each element has a unique \`id\`, its \`value\`, and a \`highlighted\` flag.
+
+For a Linked List data structure:
+- \`type\`: "linked-list"
+- \`name\`: The name of the linked list variable.
+- \`nodes\`: An array of nodes with \`id\`, \`value\`, and \`highlighted\` status.
+- \`edges\`: An array of edges connecting the nodes.
 
 Follow the structure of the provided example trace for the factorial algorithm EXACTLY. Ensure the output is a valid JSON object matching the defined schema.
 `,

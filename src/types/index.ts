@@ -14,7 +14,7 @@ export interface VisualizationState {
   message: string;
 }
 
-export type DataStructure = ArrayData;
+export type DataStructure = ArrayData | TreeData | LinkedListData;
 
 export interface ArrayData {
     type: 'array';
@@ -26,6 +26,42 @@ export interface ArrayElement {
     id: string | number;
     value: number;
     highlighted: boolean;
+}
+
+export interface TreeNode {
+    id: string;
+    value: string | number;
+    label?: string;
+    highlighted: boolean;
+    children?: string[];
+}
+
+export interface TreeData {
+    type: 'tree';
+    name: string;
+    nodes: TreeNode[];
+    edges: {
+        id: string;
+        source: string;
+        target: string;
+    }[];
+}
+
+export interface LinkedListNode {
+    id: string;
+    value: string | number;
+    highlighted: boolean;
+}
+
+export interface LinkedListData {
+    type: 'linked-list';
+    name: string;
+    nodes: LinkedListNode[];
+    edges: {
+        id: string;
+        source: string;
+        target: string;
+    }[];
 }
 
 export interface ExecutionStep {
