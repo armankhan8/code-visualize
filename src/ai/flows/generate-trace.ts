@@ -18,12 +18,12 @@ const GenerateTraceInputSchema = z.object({
 });
 export type GenerateTraceInput = z.infer<typeof GenerateTraceInputSchema>;
 
-const VariableStateSchema = z.record(z.any()).describe("An object representing the current state of all variables in scope. It should be a map of variable names to their values.");
+const VariableStateSchema = z.record(z.string(), z.any()).describe("An object representing the current state of all variables in scope. It should be a map of variable names to their values.");
 
 const CallStackFrameSchema = z.object({
     id: z.string(),
     functionName: z.string(),
-    args: z.record(z.any()).describe("An object representing the arguments passed to the function. It should be a map of argument names to their values."),
+    args: z.record(z.string(), z.any()).describe("An object representing the arguments passed to the function. It should be a map of argument names to their values."),
     returnValue: z.union([z.number(), z.string(), z.null()]).optional(),
 });
 
