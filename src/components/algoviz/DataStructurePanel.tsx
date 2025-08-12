@@ -1,7 +1,7 @@
 // src/components/algoviz/DataStructurePanel.tsx
 'use client';
 
-import { CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { DataStructure, ArrayData } from '@/types';
 import { AnimatePresence, motion } from 'framer-motion';
 
@@ -16,7 +16,7 @@ export function DataStructurePanel({ dataStructures }: DataStructurePanelProps) 
         <CardTitle>Data Structures</CardTitle>
         <CardDescription>Live view of data structures</CardDescription>
       </CardHeader>
-      <div className="flex-1 flex flex-col items-center justify-center p-4 min-h-[200px] overflow-hidden">
+      <CardContent className="flex-1 flex flex-col items-center justify-center p-4 min-h-[200px] overflow-hidden">
         {dataStructures.length > 0 ? (
           dataStructures.map((ds, index) => {
             if (ds.type === 'array') {
@@ -27,7 +27,7 @@ export function DataStructurePanel({ dataStructures }: DataStructurePanelProps) 
         ) : (
           <p className="text-sm text-muted-foreground italic">No data structures to display.</p>
         )}
-      </div>
+      </CardContent>
     </>
   );
 }
@@ -47,7 +47,7 @@ function ArrayVisualizer({ data }: { data: ArrayData }) {
                     animate={{ 
                         height: `${(element.value / maxValue) * 100}%`,
                         opacity: 1,
-                        backgroundColor: element.highlighted ? 'hsl(var(--primary))' : 'hsl(var(--accent))',
+                        backgroundColor: element.highlighted ? 'hsl(var(--primary))' : 'hsl(var(--chart-2))',
                         transition: { duration: 0.5, ease: 'easeOut' }
                     }}
                     exit={{ height: 0, opacity: 0 }}

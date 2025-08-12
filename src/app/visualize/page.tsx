@@ -99,11 +99,10 @@ export default function VisualizePage() {
             </Button>
         )}
       </Header>
-      <Separator />
 
       {algorithmData === defaultAlgorithm ? (
         <div className="flex-1 flex items-center justify-center p-4">
-            <Card className="w-full max-w-2xl">
+            <Card className="w-full max-w-2xl bg-card/70 backdrop-blur-sm">
                 <CardHeader>
                     <CardTitle>Visualize Your Code</CardTitle>
                     <CardDescription>
@@ -146,7 +145,7 @@ export default function VisualizePage() {
                                 <FormControl>
                                 <Textarea
                                     placeholder="function bubbleSort(arr) { ... }"
-                                    className="min-h-[250px] font-mono"
+                                    className="min-h-[250px] font-mono bg-background/80"
                                     {...field}
                                 />
                                 </FormControl>
@@ -165,28 +164,34 @@ export default function VisualizePage() {
         </div>
       ) : (
         <>
-            <main className="flex-1 grid grid-cols-1 lg:grid-cols-10 gap-4 p-4 overflow-hidden">
-                <Card className="lg:col-span-3 h-full overflow-hidden flex flex-col">
-                    <CodePanel code={algorithmData.code} activeLine={visualization.currentStep.line} />
-                </Card>
-                <div className="lg:col-span-4 h-full flex flex-col gap-4">
-                    <Card className="flex-1 flex flex-col">
-                         <DataStructurePanel dataStructures={visualization.currentStep.dataStructures} />
-                    </Card>
-                    <Card className="flex-[0.5] flex flex-col">
-                        <VisualizationPanel visualization={visualization.currentStep.visualization} />
-                    </Card>
-                </div>
-                <Card className="lg:col-span-3 h-full overflow-hidden flex flex-col">
-                    <StatePanel
-                        variables={visualization.currentStep.variables}
-                        callStack={visualization.currentStep.callStack}
-                    />
-                </Card>
-            </main>
-            <div className="border-t bg-background/80 backdrop-blur-sm">
-                <Controls controls={visualization.controls} state={visualization.state} />
+          <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 overflow-hidden">
+            <div className="lg:col-span-3 h-full overflow-hidden flex flex-col gap-4">
+              <Card className="flex-1 flex flex-col">
+                <CodePanel code={algorithmData.code} activeLine={visualization.currentStep.line} />
+              </Card>
             </div>
+            
+            <div className="lg:col-span-6 h-full flex flex-col gap-4">
+                <Card className="flex-[2] flex flex-col">
+                    <DataStructurePanel dataStructures={visualization.currentStep.dataStructures} />
+                </Card>
+                <Card className="flex-1 flex flex-col">
+                    <VisualizationPanel visualization={visualization.currentStep.visualization} />
+                </Card>
+            </div>
+
+            <div className="lg:col-span-3 h-full overflow-hidden flex flex-col">
+              <Card className="flex-1 flex flex-col">
+                <StatePanel
+                    variables={visualization.currentStep.variables}
+                    callStack={visualization.currentStep.callStack}
+                />
+              </Card>
+            </div>
+          </main>
+          <div className="border-t bg-background/95 backdrop-blur-sm">
+              <Controls controls={visualization.controls} state={visualization.state} />
+          </div>
         </>
       )}
     </div>

@@ -33,27 +33,34 @@ export default function Home() {
           </Button>
         </Link>
       </Header>
-      <Separator />
-      <main className="flex-1 grid grid-cols-1 lg:grid-cols-10 gap-4 p-4 overflow-hidden">
-        <Card className="lg:col-span-3 h-full overflow-hidden flex flex-col">
-          <CodePanel code={algorithm.code} activeLine={currentStep.line} />
-        </Card>
-        <div className="lg:col-span-4 h-full flex flex-col gap-4">
-            <Card className="flex-1 flex flex-col">
+      
+      <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 overflow-hidden">
+        <div className="lg:col-span-3 h-full overflow-hidden flex flex-col gap-4">
+          <Card className="flex-1 flex flex-col">
+            <CodePanel code={algorithm.code} activeLine={currentStep.line} />
+          </Card>
+        </div>
+        
+        <div className="lg:col-span-6 h-full flex flex-col gap-4">
+            <Card className="flex-[2] flex flex-col">
                 <DataStructurePanel dataStructures={currentStep.dataStructures} />
             </Card>
-            <Card className="flex-[0.5] flex flex-col">
+            <Card className="flex-1 flex flex-col">
                 <VisualizationPanel visualization={currentStep.visualization} />
             </Card>
         </div>
-        <Card className="lg:col-span-3 h-full overflow-hidden flex flex-col">
-          <StatePanel
-            variables={currentStep.variables}
-            callStack={currentStep.callStack}
-          />
-        </Card>
+
+        <div className="lg:col-span-3 h-full overflow-hidden flex flex-col">
+           <Card className="flex-1 flex flex-col">
+            <StatePanel
+              variables={currentStep.variables}
+              callStack={currentStep.callStack}
+            />
+          </Card>
+        </div>
       </main>
-      <div className="border-t bg-background/80 backdrop-blur-sm">
+      
+      <div className="border-t bg-background/95 backdrop-blur-sm">
         <Controls controls={controls} state={state} />
       </div>
     </div>

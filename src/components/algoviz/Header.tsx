@@ -19,11 +19,11 @@ interface HeaderProps {
 
 export function Header({ onReset, children }: HeaderProps) {
   return (
-    <header className="flex items-center justify-between p-2 pr-4 pl-4 bg-card border-b">
+    <header className="flex items-center justify-between p-2 pr-4 pl-4 bg-background/95 backdrop-blur-sm border-b z-10">
       <div className="flex items-center gap-2">
         <CodeXml className="w-8 h-8 text-primary" />
         <h1 className="text-2xl font-bold tracking-tighter">
-          Algo<span className="text-primary">Viz</span>
+          Algo<span className="text-primary/80">Viz</span>
         </h1>
       </div>
       <div className="flex items-center gap-2">
