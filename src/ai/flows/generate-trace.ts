@@ -17,7 +17,7 @@ const GenerateTraceInputSchema = z.object({
 });
 export type GenerateTraceInput = z.infer<typeof GenerateTraceInputSchema>;
 
-const VariableStateSchema = z.object({}).catchall(z.union([z.number(), z.string(), z.undefined(), z.null()]));
+const VariableStateSchema = z.record(z.any());
 
 const CallStackFrameSchema = z.object({
     id: z.string(),
