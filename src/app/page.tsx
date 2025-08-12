@@ -9,6 +9,9 @@ import { StatePanel } from '@/components/algoviz/StatePanel';
 import { Controls } from '@/components/algoviz/Controls';
 import { Card } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { Wand2 } from 'lucide-react';
 
 export default function Home() {
   const {
@@ -20,7 +23,14 @@ export default function Home() {
 
   return (
     <div className="flex flex-col h-screen bg-background text-foreground font-body">
-      <Header onReset={controls.reset} />
+      <Header onReset={controls.reset}>
+        <Link href="/visualize" passHref>
+          <Button>
+            <Wand2 className="mr-2 h-4 w-4" />
+            Visualize Custom Code
+          </Button>
+        </Link>
+      </Header>
       <Separator />
       <main className="flex-1 grid grid-cols-1 lg:grid-cols-10 gap-4 p-4 overflow-hidden">
         <Card className="lg:col-span-3 h-full overflow-hidden flex flex-col">

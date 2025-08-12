@@ -1,0 +1,151 @@
+// src/app/visualize/page.tsx
+'use client';
+
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { generateTrace } from '@/ai/flows/generate-trace';
+import type { AlgorithmData } from '@/types';
+import { useVisualization } from '@/hooks/use-visualization';
+import { Header } from '@/components/algoviz/Header';
+import { CodePanel } from '@/components/algoviz/CodePanel';
+import { VisualizationPanel } from '@/components/algoviz/VisualizationPanel';
+import { StatePanel } from '@/components/algoviz/StatePanel';
+import { Controls } from '@/components/algoviz/Controls';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Textarea } from '@/components/ui/textarea';
+import { Loader2 } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
+import { Separator } from '@/components/ui/separator';
+
+const formSchema = z.object({
+  code: z.string().min(10, 'Code must be at least 10 characters long.'),
+});
+
+type FormValues = z.infer<typeof formSchema>;
+
+const defaultAlgorithm: AlgorithmData = {
+  name: 'Your Algorithm',
+  code: ['// Paste your code and click Visualize'],
+  trace: [
+    {
+      id: 0,
+      line: 1,
+      variables: {},
+      callStack: [],
+      visualization: {
+        stack: [],
+        message: 'Ready to visualize your code!',
+      },
+    },
+  ],
+};
+
+export default function VisualizePage() {
+  const [isLoading, setIsLoading] = useState(false);
+  const [algorithmData, setAlgorithmData] = useState<AlgorithmData>(defaultAlgorithm);
+  const { toast } = useToast();
+
+  const visualization = useVisualization(algorithmData);
+
+  const form = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      code: '',
+    },
+  });
+
+  async function onSubmit(values: FormValues) {
+    setIsLoading(true);
+    visualization.controls.reset();
+    try {
+      const output = await generateTrace({ code: values.code });
+      setAlgorithmData({
+        name: 'Custom Algorithm',
+        code: values.code.split('\n'),
+        trace: output.trace,
+      });
+    } catch (error) {
+      console.error('Error generating trace:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Failed to generate the visualization. Please check your code or try again.',
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  return (
+    <div className="flex flex-col h-screen bg-background text-foreground font-body">
+      <Header onReset={visualization.controls.reset} />
+      <Separator />
+
+      {algorithmData === defaultAlgorithm ? (
+        <div className="flex-1 flex items-center justify-center p-4">
+            <Card className="w-full max-w-2xl">
+                <CardHeader>
+                    <CardTitle>Visualize Your Code</CardTitle>
+                    <CardDescription>
+                        Paste your Javascript code below. The AI will generate a step-by-step visualization of its execution.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Form {...form}>
+                        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                        <FormField
+                            control={form.control}
+                            name="code"
+                            render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>Your Code</FormLabel>
+                                <FormControl>
+                                <Textarea
+                                    placeholder="function bubbleSort(arr) { ... }"
+                                    className="min-h-[250px] font-mono"
+                                    {...field}
+                                />
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                            )}
+                        />
+                        <Button type="submit" disabled={isLoading} className="w-full">
+                            {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                            Visualize
+                        </Button>
+                        </form>
+                    </Form>
+                </CardContent>
+            </Card>
+        </div>
+      ) : (
+        <>
+            <main className="flex-1 grid grid-cols-1 lg:grid-cols-10 gap-4 p-4 overflow-hidden">
+                <Card className="lg:col-span-3 h-full overflow-hidden flex flex-col">
+                    <CodePanel code={algorithmData.code} activeLine={visualization.currentStep.line} />
+                </Card>
+                <div className="lg:col-span-4 h-full flex flex-col gap-4">
+                    <Card className="flex-1 flex flex-col">
+                        <VisualizationPanel visualization={visualization.currentStep.visualization} />
+                    </Card>
+                </div>
+                <Card className="lg:col-span-3 h-full overflow-hidden flex flex-col">
+                    <StatePanel
+                        variables={visualization.currentStep.variables}
+                        callStack={visualization.currentStep.callStack}
+                    />
+                </Card>
+            </main>
+            <div className="border-t bg-background/80 backdrop-blur-sm">
+                <Controls controls={visualization.controls} state={visualization.state} />
+            </div>
+        </>
+      )}
+    </div>
+  );
+}

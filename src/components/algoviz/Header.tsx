@@ -14,9 +14,10 @@ import { AiSimplifier } from './AiSimplifier';
 
 interface HeaderProps {
   onReset: () => void;
+  children?: React.ReactNode;
 }
 
-export function Header({ onReset }: HeaderProps) {
+export function Header({ onReset, children }: HeaderProps) {
   return (
     <header className="flex items-center justify-between p-2 pr-4 pl-4 bg-card border-b">
       <div className="flex items-center gap-2">
@@ -26,6 +27,7 @@ export function Header({ onReset }: HeaderProps) {
         </h1>
       </div>
       <div className="flex items-center gap-2">
+        {children}
         <Button variant="ghost" size="icon" onClick={onReset} aria-label="Reset Visualization">
           <RefreshCw className="w-5 h-5" />
         </Button>
