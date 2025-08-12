@@ -77,11 +77,10 @@ export function useVisualization(algorithm: AlgorithmData) {
     return stopTimer;
   }, [isPlaying, speed, totalSteps, stopTimer]);
   
-  // Reset index if algorithm changes
+  // Reset index if algorithm changes and on mount
   useEffect(() => {
-    setCurrentStepIndex(0);
-    setIsPlaying(false);
-  }, [algorithm]);
+    reset();
+  }, [algorithm, reset]);
 
   return {
     currentStep,
