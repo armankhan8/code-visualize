@@ -13,7 +13,8 @@ import { z } from 'zod';
 import type { ExecutionStep } from '@/types';
 
 const GenerateTraceInputSchema = z.object({
-  code: z.string().describe('The Javascript code to visualize.'),
+  code: z.string().describe('The code to visualize.'),
+  language: z.enum(['javascript', 'python', 'c', 'cpp', 'java']).describe('The programming language of the code.'),
 });
 export type GenerateTraceInput = z.infer<typeof GenerateTraceInputSchema>;
 
@@ -57,10 +58,10 @@ const generateTracePrompt = ai.definePrompt({
   name: 'generateTracePrompt',
   input: { schema: GenerateTraceInputSchema },
   output: { schema: GenerateTraceOutputSchema },
-  prompt: `You are an expert Javascript interpreter. Your task is to take a Javascript code snippet and generate a detailed, step-by-step execution trace in JSON format. The trace should be an array of "ExecutionStep" objects.
+  prompt: `You are an expert {{language}} interpreter. Your task is to take a {{language}} code snippet and generate a detailed, step-by-step execution trace in JSON format. The trace should be an array of "ExecutionStep" objects.
 
 Carefully analyze the following code:
-\`\`\`javascript
+\`\`\`{{language}}
 {{{code}}}
 \`\`\`
 

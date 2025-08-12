@@ -20,9 +20,11 @@ import { Textarea } from '@/components/ui/textarea';
 import { Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from '@/components/ui/separator';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 const formSchema = z.object({
   code: z.string().min(10, 'Code must be at least 10 characters long.'),
+  language: z.enum(['javascript', 'python', 'c', 'cpp', 'java']),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -55,6 +57,7 @@ export default function VisualizePage() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       code: '',
+      language: 'javascript',
     },
   });
 
@@ -62,7 +65,7 @@ export default function VisualizePage() {
     setIsLoading(true);
     visualization.controls.reset();
     try {
-      const output = await generateTrace({ code: values.code });
+      const output = await generateTrace({ code: values.code, language: values.language });
       setAlgorithmData({
         name: 'Custom Algorithm',
         code: values.code.split('\n'),
@@ -91,12 +94,36 @@ export default function VisualizePage() {
                 <CardHeader>
                     <CardTitle>Visualize Your Code</CardTitle>
                     <CardDescription>
-                        Paste your Javascript code below. The AI will generate a step-by-step visualization of its execution.
+                        Paste your code below. The AI will generate a step-by-step visualization of its execution.
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
                     <Form {...form}>
                         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                        <FormField
+                            control={form.control}
+                            name="language"
+                            render={({ field }) => (
+                                <FormItem>
+                                <FormLabel>Language</FormLabel>
+                                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                    <FormControl>
+                                    <SelectTrigger>
+                                        <SelectValue placeholder="Select a language" />
+                                    </SelectTrigger>
+                                    </FormControl>
+                                    <SelectContent>
+                                    <SelectItem value="javascript">JavaScript</SelectItem>
+                                    <SelectItem value="python">Python</SelectItem>
+                                    <SelectItem value="java">Java</SelectItem>
+                                    <SelectItem value="c">C</SelectItem>
+                                    <SelectItem value="cpp">C++</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                                <FormMessage />
+                                </FormItem>
+                            )}
+                            />
                         <FormField
                             control={form.control}
                             name="code"
