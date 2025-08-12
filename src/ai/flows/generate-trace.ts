@@ -43,7 +43,7 @@ const ArrayElementSchema = z.object({
 });
 
 const ArrayDataSchema = z.object({
-    type: z.literal('array'),
+    type: z.enum(['array']),
     name: z.string().describe("The name of the array variable."),
     elements: z.array(ArrayElementSchema),
 });
@@ -57,7 +57,7 @@ const TreeNodeSchema = z.object({
 });
 
 const TreeDataSchema = z.object({
-    type: z.literal('tree'),
+    type: z.enum(['tree']),
     name: z.string().describe("The name of the tree structure (e.g., 'Recursive Call Tree')."),
     nodes: z.array(TreeNodeSchema),
     edges: z.array(z.object({
@@ -74,7 +74,7 @@ const LinkedListNodeSchema = z.object({
 });
 
 const LinkedListDataSchema = z.object({
-    type: z.literal('linked-list'),
+    type: z.enum(['linked-list']),
     name: z.string().describe("The name of the linked list variable."),
     nodes: z.array(LinkedListNodeSchema),
     edges: z.array(z.object({
