@@ -19,7 +19,7 @@ export default function Home() {
   } = useVisualization(factorialAlgorithm);
 
   return (
-    <div className="flex flex-col h-screen bg-background font-body text-foreground">
+    <div className="flex flex-col h-screen bg-background text-foreground font-body">
       <Header onReset={controls.reset} />
       <Separator />
       <main className="flex-1 grid grid-cols-1 lg:grid-cols-10 gap-4 p-4 overflow-hidden">
