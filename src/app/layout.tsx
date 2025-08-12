@@ -1,5 +1,7 @@
 // src/app/layout.tsx
-import type { Metadata } from 'next';
+'use client';
+
+import Head from 'next/head';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
@@ -13,22 +15,100 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarFooter,
-  SidebarTrigger,
   SidebarInset,
 } from '@/components/ui/sidebar';
 import Link from 'next/link';
-import { Bot, CodeXml, GitBranch, Home, PencilRuler, Wand2 } from 'lucide-react';
+import { Bot, CodeXml, Home, PanelLeft, PencilRuler } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useSidebar } from '@/hooks/use-sidebar-state';
+import { usePathname } from 'next/navigation';
 
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
 });
 
-export const metadata: Metadata = {
-  title: 'AlgoViz',
-  description: 'Interactive code visualization tool to understand complex algorithms.',
-};
+function AppLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const { setOpen, toggleSidebar } = useSidebar();
+
+  const handleSidebarToggle = () => {
+    setOpen((prev: boolean) => !prev);
+  };
+
+  function Header() {
+    // This now correctly uses the hook from the provider context
+    const { toggleSidebar } = useSidebar();
+    return (
+      <header className="flex h-14 items-center gap-4 border-b bg-background/95 px-4 backdrop-blur-sm lg:h-[60px] lg:px-6">
+        <Button
+          variant="outline"
+          size="icon"
+          className="shrink-0 md:hidden"
+          onClick={toggleSidebar}
+        >
+          <PanelLeft className="h-5 w-5" />
+          <span className="sr-only">Toggle navigation menu</span>
+        </Button>
+        <div className="flex-1" />
+        {/* Header buttons can go here */}
+      </header>
+    );
+  }
+
+  return (
+    <>
+      <Sidebar>
+        <SidebarHeader>
+          <div className="flex items-center gap-2 p-2 pr-3 group-data-[state=expanded]/sidebar-wrapper:flex">
+            <CodeXml className="w-8 h-8 text-primary" />
+            <h1 className="text-2xl font-bold tracking-tighter group-data-[state=collapsed]/sidebar-wrapper:hidden">
+              Algo<span className="text-primary/80">Viz</span>
+            </h1>
+          </div>
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <Link href="/" passHref>
+                <SidebarMenuButton tooltip="Home" isActive={pathname === '/'}>
+                  <Home />
+                  <span>Home</span>
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <Link href="/visualize" passHref>
+                <SidebarMenuButton tooltip="Visualize Code" isActive={pathname === '/visualize'}>
+                  <PencilRuler />
+                  <span>Visualize Code</span>
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <Link href="/simplify" passHref>
+                <SidebarMenuButton tooltip="AI Simplifier" isActive={pathname === '/simplify'}>
+                  <Bot />
+                  <span>AI Simplifier</span>
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarContent>
+        <SidebarFooter>
+          <Button variant="ghost" onClick={handleSidebarToggle}>
+            <PanelLeft />
+            <span className="group-data-[state=collapsed]/sidebar-wrapper:hidden">Collapse</span>
+          </Button>
+        </SidebarFooter>
+      </Sidebar>
+      <SidebarInset>
+        <Header />
+        {children}
+      </SidebarInset>
+    </>
+  );
+}
 
 export default function RootLayout({
   children,
@@ -37,60 +117,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <Head>
+        <title>AlgoViz</title>
+        <meta name="description" content="Interactive code visualization tool to understand complex algorithms." />
+      </Head>
       <body className={cn('font-body antialiased bg-background', inter.variable)}>
         <SidebarProvider>
-          <Sidebar>
-            <SidebarHeader>
-              <div className="flex items-center gap-2 p-2 pr-3">
-                <CodeXml className="w-8 h-8 text-primary" />
-                <h1 className="text-2xl font-bold tracking-tighter">
-                  Algo<span className="text-primary/80">Viz</span>
-                </h1>
-              </div>
-            </SidebarHeader>
-            <SidebarContent>
-              <SidebarMenu>
-                <SidebarMenuItem>
-                  <Link href="/" passHref>
-                    <SidebarMenuButton tooltip="Home">
-                      <Home />
-                      <span>Home</span>
-                    </SidebarMenuButton>
-                  </Link>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <Link href="/visualize" passHref>
-                    <SidebarMenuButton tooltip="Visualize Code">
-                      <PencilRuler />
-                      <span>Visualize Code</span>
-                    </SidebarMenuButton>
-                  </Link>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <Link href="/simplify" passHref>
-                    <SidebarMenuButton tooltip="AI Simplifier">
-                      <Bot />
-                      <span>AI Simplifier</span>
-                    </SidebarMenuButton>
-                  </Link>
-                </SidebarMenuItem>
-              </SidebarMenu>
-            </SidebarContent>
-            <SidebarFooter>
-              {/* Footer content if needed */}
-            </SidebarFooter>
-          </Sidebar>
-          <SidebarInset>
-            <div className="flex flex-col h-screen">
-              <header className="flex items-center justify-between p-2 pr-4 border-b">
-                 <SidebarTrigger />
-                 <div className="flex items-center gap-2">
-                    {/* Header buttons can go here */}
-                 </div>
-              </header>
-              {children}
-            </div>
-          </SidebarInset>
+          <AppLayout>{children}</AppLayout>
         </SidebarProvider>
         <Toaster />
       </body>
