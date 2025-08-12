@@ -36,12 +36,28 @@ const VisualizationStateSchema = z.object({
     message: z.string(),
 });
 
+const ArrayElementSchema = z.object({
+    id: z.union([z.string(), z.number()]).describe("A unique identifier for the element, suitable for use as a React key."),
+    value: z.number().describe("The numerical value of the element."),
+    highlighted: z.boolean().describe("Whether this element should be visually highlighted in the current step."),
+});
+
+const ArrayDataSchema = z.object({
+    type: z.literal('array'),
+    name: z.string().describe("The name of the array variable."),
+    elements: z.array(ArrayElementSchema),
+});
+
+const DataStructureSchema = ArrayDataSchema;
+
+
 const ExecutionStepSchema = z.object({
     id: z.number(),
     line: z.number().describe("The 1-based line number being executed."),
     variables: VariableStateSchema,
     callStack: z.array(CallStackFrameSchema),
     visualization: VisualizationStateSchema,
+    dataStructures: z.array(DataStructureSchema).describe("An array of data structures and their states at this step."),
 });
 
 
@@ -79,6 +95,7 @@ For each step, provide:
 - \`variables\`: An object representing the current state of all variables in scope.
 - \`callStack\`: An array of objects representing the call stack. Each frame must have a unique \`id\`, \`functionName\`, and \`args\`. Include \`returnValue\` when a function is about to return.
 - \`visualization\`: An object for the UI. The \`message\` should be a short, simple, and clear explanation of what is happening in the current step, as if explaining to a complete beginner. The \`stack\` should represent the conceptual stack for the algorithm (e.g., showing operations for recursion).
+- \`dataStructures\`: An array representing the state of important data structures. For now, focus on arrays. If an array is being manipulated, include its state here. Each element in the array needs a unique 'id' (its value or index is a good choice), its 'value', and a 'highlighted' flag.
 
 Follow the structure of the provided example trace for the factorial algorithm EXACTLY. Ensure the output is a valid JSON object matching the defined schema.
 `,

@@ -22,6 +22,7 @@ export const factorialAlgorithm: AlgorithmData = {
       variables: {},
       callStack: [],
       visualization: { stack: [], message: 'Start execution by calling factorial(3)' },
+      dataStructures: [],
     },
     {
       id: 1,
@@ -29,6 +30,9 @@ export const factorialAlgorithm: AlgorithmData = {
       variables: { n: 3 },
       callStack: [{ id: 'f3', functionName: 'factorial', args: { n: 3 } }],
       visualization: { stack: [{id: 'f3', value: 'factorial(3)'}], message: 'Entering factorial(3). n = 3.' },
+      dataStructures: [
+        {type: 'array', name: 'call_stack_vis', elements: [{id: 'call3', value: 3, highlighted: true}]}
+      ]
     },
     {
       id: 2,
@@ -36,6 +40,9 @@ export const factorialAlgorithm: AlgorithmData = {
       variables: { n: 3 },
       callStack: [{ id: 'f3', functionName: 'factorial', args: { n: 3 } }],
       visualization: { stack: [{id: 'f3', value: 'factorial(3)'}], message: 'Check condition: n <= 1 (3 <= 1) is false.' },
+      dataStructures: [
+        {type: 'array', name: 'call_stack_vis', elements: [{id: 'call3', value: 3, highlighted: true}]}
+      ]
     },
     {
       id: 3,
@@ -43,6 +50,9 @@ export const factorialAlgorithm: AlgorithmData = {
       variables: { n: 3 },
       callStack: [{ id: 'f3', functionName: 'factorial', args: { n: 3 } }],
       visualization: { stack: [{id: 'f3', value: '3 * factorial(2)'}], message: 'Recursive call: factorial(2). Waiting for result.' },
+      dataStructures: [
+        {type: 'array', name: 'call_stack_vis', elements: [{id: 'call3', value: 3, highlighted: false}]}
+      ]
     },
     {
       id: 4,
@@ -53,6 +63,9 @@ export const factorialAlgorithm: AlgorithmData = {
         { id: 'f2', functionName: 'factorial', args: { n: 2 } },
       ],
       visualization: { stack: [{id: 'f3', value: '3 * factorial(2)'}, {id: 'f2', value: 'factorial(2)'}], message: 'Entering factorial(2). n = 2.' },
+      dataStructures: [
+        {type: 'array', name: 'call_stack_vis', elements: [{id: 'call3', value: 3, highlighted: false}, {id: 'call2', value: 2, highlighted: true}]}
+      ]
     },
     {
       id: 5,
@@ -63,6 +76,9 @@ export const factorialAlgorithm: AlgorithmData = {
         { id: 'f2', functionName: 'factorial', args: { n: 2 } },
       ],
       visualization: { stack: [{id: 'f3', value: '3 * factorial(2)'}, {id: 'f2', value: 'factorial(2)'}], message: 'Check condition: n <= 1 (2 <= 1) is false.' },
+      dataStructures: [
+        {type: 'array', name: 'call_stack_vis', elements: [{id: 'call3', value: 3, highlighted: false}, {id: 'call2', value: 2, highlighted: true}]}
+      ]
     },
     {
       id: 6,
@@ -73,6 +89,9 @@ export const factorialAlgorithm: AlgorithmData = {
         { id: 'f2', functionName: 'factorial', args: { n: 2 } },
       ],
       visualization: { stack: [{id: 'f3', value: '3 * factorial(2)'}, {id: 'f2', value: '2 * factorial(1)'}], message: 'Recursive call: factorial(1). Waiting for result.' },
+      dataStructures: [
+        {type: 'array', name: 'call_stack_vis', elements: [{id: 'call3', value: 3, highlighted: false}, {id: 'call2', value: 2, highlighted: false}]}
+      ]
     },
     {
       id: 7,
@@ -84,6 +103,9 @@ export const factorialAlgorithm: AlgorithmData = {
         { id: 'f1', functionName: 'factorial', args: { n: 1 } },
       ],
       visualization: { stack: [{id: 'f3', value: '3 * factorial(2)'}, {id: 'f2', value: '2 * factorial(1)'}, {id: 'f1', value: 'factorial(1)'}], message: 'Entering factorial(1). n = 1.' },
+      dataStructures: [
+        {type: 'array', name: 'call_stack_vis', elements: [{id: 'call3', value: 3, highlighted: false}, {id: 'call2', value: 2, highlighted: false}, {id: 'call1', value: 1, highlighted: true}]}
+      ]
     },
     {
       id: 8,
@@ -95,6 +117,9 @@ export const factorialAlgorithm: AlgorithmData = {
         { id: 'f1', functionName: 'factorial', args: { n: 1 } },
       ],
       visualization: { stack: [{id: 'f3', value: '3 * factorial(2)'}, {id: 'f2', value: '2 * factorial(1)'}, {id: 'f1', value: 'factorial(1)'}], message: 'Check condition: n <= 1 (1 <= 1) is true. Base case reached.' },
+      dataStructures: [
+        {type: 'array', name: 'call_stack_vis', elements: [{id: 'call3', value: 3, highlighted: false}, {id: 'call2', value: 2, highlighted: false}, {id: 'call1', value: 1, highlighted: true}]}
+      ]
     },
     {
       id: 9,
@@ -106,6 +131,9 @@ export const factorialAlgorithm: AlgorithmData = {
         { id: 'f1', functionName: 'factorial', args: { n: 1 }, returnValue: 1 },
       ],
       visualization: { stack: [{id: 'f3', value: '3 * factorial(2)'}, {id: 'f2', value: '2 * factorial(1)'}, {id: 'f1', value: 'factorial(1)', result: 1}], message: 'Return 1 from factorial(1).' },
+      dataStructures: [
+        {type: 'array', name: 'call_stack_vis', elements: [{id: 'call3', value: 3, highlighted: false}, {id: 'call2', value: 2, highlighted: true}]}
+      ]
     },
     {
       id: 10,
@@ -116,6 +144,9 @@ export const factorialAlgorithm: AlgorithmData = {
         { id: 'f2', functionName: 'factorial', args: { n: 2 } },
       ],
       visualization: { stack: [{id: 'f3', value: '3 * factorial(2)'}, {id: 'f2', value: '2 * 1', result: 2}], message: 'factorial(1) returned 1. Calculate result = 2 * 1.' },
+      dataStructures: [
+        {type: 'array', name: 'call_stack_vis', elements: [{id: 'call3', value: 3, highlighted: false}, {id: 'call2', value: 2, highlighted: true}]}
+      ]
     },
     {
       id: 11,
@@ -126,6 +157,9 @@ export const factorialAlgorithm: AlgorithmData = {
         { id: 'f2', functionName: 'factorial', args: { n: 2 }, returnValue: 2 },
       ],
       visualization: { stack: [{id: 'f3', value: '3 * factorial(2)'}, {id: 'f2', value: '2 * 1', result: 2}], message: 'Return 2 from factorial(2).' },
+      dataStructures: [
+        {type: 'array', name: 'call_stack_vis', elements: [{id: 'call3', value: 3, highlighted: true}]}
+      ]
     },
     {
       id: 12,
@@ -133,6 +167,9 @@ export const factorialAlgorithm: AlgorithmData = {
       variables: { n: 3, result: 6 },
       callStack: [{ id: 'f3', functionName: 'factorial', args: { n: 3 } }],
       visualization: { stack: [{id: 'f3', value: '3 * 2', result: 6}], message: 'factorial(2) returned 2. Calculate result = 3 * 2.' },
+      dataStructures: [
+        {type: 'array', name: 'call_stack_vis', elements: [{id: 'call3', value: 3, highlighted: true}]}
+      ]
     },
     {
       id: 13,
@@ -140,6 +177,9 @@ export const factorialAlgorithm: AlgorithmData = {
       variables: { n: 3, result: 6 },
       callStack: [{ id: 'f3', functionName: 'factorial', args: { n: 3 }, returnValue: 6 }],
       visualization: { stack: [{id: 'f3', value: '3 * 2', result: 6}], message: 'Return 6 from factorial(3).' },
+       dataStructures: [
+        {type: 'array', name: 'call_stack_vis', elements: []}
+      ]
     },
     {
       id: 14,
@@ -147,6 +187,7 @@ export const factorialAlgorithm: AlgorithmData = {
       variables: { 'return value': 6 },
       callStack: [],
       visualization: { stack: [], message: 'Execution finished. Final result: 6' },
+      dataStructures: [],
     },
   ],
 };

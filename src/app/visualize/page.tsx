@@ -21,6 +21,7 @@ import { Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from '@/components/ui/separator';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { DataStructurePanel } from '@/components/algoviz/DataStructurePanel';
 
 const formSchema = z.object({
   code: z.string().min(10, 'Code must be at least 10 characters long.'),
@@ -42,6 +43,7 @@ const defaultAlgorithm: AlgorithmData = {
         stack: [],
         message: 'Ready to visualize your code!',
       },
+      dataStructures: [],
     },
   ],
 };
@@ -83,9 +85,20 @@ export default function VisualizePage() {
     }
   }
 
+  const handleBack = () => {
+    setAlgorithmData(defaultAlgorithm);
+    form.reset();
+  };
+
   return (
     <div className="flex flex-col h-screen bg-background text-foreground font-body">
-      <Header onReset={visualization.controls.reset} />
+      <Header onReset={visualization.controls.reset}>
+        {algorithmData !== defaultAlgorithm && (
+            <Button variant="outline" onClick={handleBack}>
+                Visualize Another
+            </Button>
+        )}
+      </Header>
       <Separator />
 
       {algorithmData === defaultAlgorithm ? (
@@ -158,6 +171,9 @@ export default function VisualizePage() {
                 </Card>
                 <div className="lg:col-span-4 h-full flex flex-col gap-4">
                     <Card className="flex-1 flex flex-col">
+                         <DataStructurePanel dataStructures={visualization.currentStep.dataStructures} />
+                    </Card>
+                    <Card className="flex-[0.5] flex flex-col">
                         <VisualizationPanel visualization={visualization.currentStep.visualization} />
                     </Card>
                 </div>

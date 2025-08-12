@@ -12,6 +12,8 @@ import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Wand2 } from 'lucide-react';
+import { DataStructurePanel } from '@/components/algoviz/DataStructurePanel';
+
 
 export default function Home() {
   const {
@@ -37,9 +39,12 @@ export default function Home() {
           <CodePanel code={algorithm.code} activeLine={currentStep.line} />
         </Card>
         <div className="lg:col-span-4 h-full flex flex-col gap-4">
-          <Card className="flex-1 flex flex-col">
-            <VisualizationPanel visualization={currentStep.visualization} />
-          </Card>
+            <Card className="flex-1 flex flex-col">
+                <DataStructurePanel dataStructures={currentStep.dataStructures} />
+            </Card>
+            <Card className="flex-[0.5] flex flex-col">
+                <VisualizationPanel visualization={currentStep.visualization} />
+            </Card>
         </div>
         <Card className="lg:col-span-3 h-full overflow-hidden flex flex-col">
           <StatePanel

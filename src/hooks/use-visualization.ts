@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import type { AlgorithmData, ExecutionStep } from '@/types';
+import type { AlgorithmData } from '@/types';
 
 const INITIAL_SPEED = 500; // ms per step
 
@@ -77,6 +77,12 @@ export function useVisualization(algorithm: AlgorithmData) {
     return stopTimer;
   }, [isPlaying, speed, totalSteps, stopTimer]);
   
+  // Reset index if algorithm changes
+  useEffect(() => {
+    setCurrentStepIndex(0);
+    setIsPlaying(false);
+  }, [algorithm]);
+
   return {
     currentStep,
     algorithm,
