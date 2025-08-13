@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import type { AlgorithmData } from '@/types';
+import type { AlgorithmData, ExecutionStep } from '@/types';
 
 const INITIAL_SPEED = 500; // ms per step
 
@@ -11,8 +11,10 @@ export function useVisualization(algorithm: AlgorithmData) {
   const [speed, setSpeed] = useState(INITIAL_SPEED);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
-  const totalSteps = algorithm.trace.length;
-  const currentStep = algorithm.trace[currentStepIndex];
+  // This ensures we always have a valid trace array, even if it's empty
+  const trace = algorithm?.trace ?? [];
+  const totalSteps = trace.length;
+  const currentStep = totalSteps > 0 ? trace[currentStepIndex] : undefined;
 
   const stopTimer = useCallback(() => {
     if (timerRef.current) {
@@ -58,7 +60,7 @@ export function useVisualization(algorithm: AlgorithmData) {
   }, []);
 
   useEffect(() => {
-    if (isPlaying) {
+    if (isPlaying && totalSteps > 0) {
       stopTimer();
       timerRef.current = setInterval(() => {
         setCurrentStepIndex((prev) => {

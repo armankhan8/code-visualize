@@ -15,8 +15,6 @@ interface CodePanelProps {
 
 export function CodePanel({ code, activeLine, editable = false, onCodeChange }: CodePanelProps) {
   const activeLineRef = useRef<HTMLDivElement>(null);
-  const lineNumbersRef = useRef<HTMLDivElement>(null);
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     if (activeLineRef.current) {
@@ -26,23 +24,18 @@ export function CodePanel({ code, activeLine, editable = false, onCodeChange }: 
       });
     }
   }, [activeLine]);
-  
-  const handleScroll = () => {
-    if (lineNumbersRef.current && textareaRef.current) {
-        lineNumbersRef.current.scrollTop = textareaRef.current.scrollTop;
-    }
-  };
 
   if (editable) {
     return (
-        <div className="relative h-full font-mono text-sm flex">
-            <ScrollArea className="h-full" ref={lineNumbersRef}>
-                <div className="p-4 pr-2 text-right text-muted-foreground select-none">
+      <div className="relative h-full font-mono text-sm bg-muted/20">
+        <ScrollArea className="h-full">
+            <div className="flex">
+                <div className="p-4 pr-2 text-right text-muted-foreground select-none sticky left-0 bg-card z-10">
                 {code.map((_, index) => (
                     <div 
                         key={index} 
                         className={cn(
-                            "h-[21px] leading-[21px]",
+                            "h-[21px] leading-[21px] transition-colors",
                             (index + 1 === activeLine) && 'text-primary font-bold'
                         )}
                     >
@@ -50,15 +43,34 @@ export function CodePanel({ code, activeLine, editable = false, onCodeChange }: 
                     </div>
                 ))}
                 </div>
-            </ScrollArea>
-            <Textarea
-                ref={textareaRef}
-                value={code.join('\n')}
-                onChange={(e) => onCodeChange?.(e.target.value)}
-                onScroll={handleScroll}
-                className="flex-1 resize-none bg-transparent border-0 rounded-none focus-visible:ring-0 p-4 pl-2"
-            />
-        </div>
+                <div className="relative flex-1">
+                    <Textarea
+                        value={code.join('\n')}
+                        onChange={(e) => onCodeChange?.(e.target.value)}
+                        className="absolute inset-0 resize-none bg-transparent border-0 rounded-none focus-visible:ring-0 p-4 pl-2 z-10 text-transparent caret-foreground"
+                        spellCheck="false"
+                    />
+                    <div className="p-4 pl-2 whitespace-pre-wrap pointer-events-none">
+                        {code.map((line, index) => {
+                            const isActive = index + 1 === activeLine;
+                            return (
+                                <div
+                                key={index}
+                                ref={isActive ? activeLineRef : null}
+                                className={cn(
+                                    'rounded-md transition-all duration-200 h-[21px] leading-[21px]',
+                                    isActive && 'bg-primary/10 -mx-4 px-4'
+                                )}
+                                >
+                                    {line || ' '}
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            </div>
+        </ScrollArea>
+      </div>
     );
   }
 
