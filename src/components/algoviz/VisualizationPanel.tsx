@@ -1,6 +1,6 @@
 'use client';
 
-import { CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { PanelHeader, PanelTitle, PanelContent } from '@/components/ui/panel';
 import type { VisualizationState } from '@/types';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 
@@ -13,11 +13,11 @@ export function VisualizationPanel({ visualization }: VisualizationPanelProps) {
 
   return (
     <>
-      <CardHeader>
-        <CardTitle>Visualization</CardTitle>
-        <CardDescription>{message}</CardDescription>
-      </CardHeader>
-      <CardContent className="flex-1 flex flex-col items-center justify-center p-4 min-h-[150px] overflow-hidden">
+      <PanelHeader>
+        <PanelTitle>Explanation</PanelTitle>
+      </PanelHeader>
+      <PanelContent className="flex-1 flex flex-col items-center justify-center p-4 min-h-[150px] overflow-hidden">
+        <p className="text-center text-sm mb-4">{message}</p>
         <div className="w-full max-w-md space-y-2">
           {stack.length > 0 ? (
             [...stack].reverse().map((item, index) => (
@@ -44,7 +44,7 @@ export function VisualizationPanel({ visualization }: VisualizationPanelProps) {
              </div>
           )}
         </div>
-      </CardContent>
+      </PanelContent>
     </>
   );
 }

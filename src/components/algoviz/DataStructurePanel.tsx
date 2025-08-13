@@ -1,7 +1,7 @@
 // src/components/algoviz/DataStructurePanel.tsx
 'use client';
 
-import { CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { PanelHeader, PanelTitle, PanelContent } from '@/components/ui/panel';
 import { DataStructure, ArrayData, TreeData, LinkedListData } from '@/types';
 import { AnimatePresence, motion } from 'framer-motion';
 import React, { useMemo } from 'react';
@@ -28,11 +28,10 @@ const nodeTypes = {
 export function DataStructurePanel({ dataStructures }: DataStructurePanelProps) {
   return (
     <>
-      <CardHeader>
-        <CardTitle>Data Structures</CardTitle>
-        <CardDescription>Live view of data structures</CardDescription>
-      </CardHeader>
-      <CardContent className="flex-1 flex flex-col items-center justify-center p-0 min-h-[200px] overflow-hidden">
+      <PanelHeader>
+        <PanelTitle>Data Structures</PanelTitle>
+      </PanelHeader>
+      <PanelContent className="flex-1 flex flex-col items-center justify-center p-0 min-h-[200px] overflow-hidden">
         {dataStructures.length > 0 ? (
           dataStructures.map((ds, index) => {
             if (ds.type === 'array') {
@@ -49,7 +48,7 @@ export function DataStructurePanel({ dataStructures }: DataStructurePanelProps) 
         ) : (
           <p className="text-sm text-muted-foreground italic">No data structures to display.</p>
         )}
-      </CardContent>
+      </PanelContent>
     </>
   );
 }

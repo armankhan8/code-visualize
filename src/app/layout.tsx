@@ -18,7 +18,7 @@ import {
   SidebarInset,
 } from '@/components/ui/sidebar';
 import Link from 'next/link';
-import { Bot, CodeXml, Home, PanelLeft, PencilRuler } from 'lucide-react';
+import { Bot, CodeXml, Home, PanelLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useSidebar } from '@/hooks/use-sidebar-state';
 import { usePathname } from 'next/navigation';
@@ -71,17 +71,9 @@ function AppLayout({ children }: { children: React.ReactNode }) {
           <SidebarMenu>
             <SidebarMenuItem>
               <Link href="/" passHref>
-                <SidebarMenuButton tooltip="Home" isActive={pathname === '/'}>
+                <SidebarMenuButton tooltip="Visualizer" isActive={pathname === '/'}>
                   <Home />
-                  <span>Home</span>
-                </SidebarMenuButton>
-              </Link>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <Link href="/visualize" passHref>
-                <SidebarMenuButton tooltip="Visualize Code" isActive={pathname === '/visualize'}>
-                  <PencilRuler />
-                  <span>Visualize Code</span>
+                  <span>Visualizer</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
@@ -103,7 +95,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        <Header />
+        {/* The header is removed as it's now part of the main page */}
         {children}
       </SidebarInset>
     </>

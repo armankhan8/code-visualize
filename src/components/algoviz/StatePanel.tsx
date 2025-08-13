@@ -1,7 +1,7 @@
 'use client';
 
 import type { VariableState, CallStackFrame } from '@/types';
-import { CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { PanelHeader, PanelTitle, PanelContent } from '@/components/ui/panel';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
 import { ArrowLeft } from 'lucide-react';
@@ -16,11 +16,10 @@ interface StatePanelProps {
 export function StatePanel({ variables, callStack }: StatePanelProps) {
   return (
     <>
-      <CardHeader>
-        <CardTitle>Execution State</CardTitle>
-        <CardDescription>Variables and Call Stack</CardDescription>
-      </CardHeader>
-      <CardContent className="flex-1 flex flex-col p-0">
+      <PanelHeader>
+        <PanelTitle>Execution State</PanelTitle>
+      </PanelHeader>
+      <PanelContent className="flex-1 flex flex-col p-0">
         <ScrollArea className="flex-1">
           <div className="p-4 space-y-6">
             <VariableDisplay variables={variables} />
@@ -28,7 +27,7 @@ export function StatePanel({ variables, callStack }: StatePanelProps) {
             <CallStackDisplay callStack={callStack} />
           </div>
         </ScrollArea>
-      </CardContent>
+      </PanelContent>
     </>
   );
 }
