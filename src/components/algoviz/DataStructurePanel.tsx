@@ -7,9 +7,10 @@ import { AnimatePresence, motion } from 'framer-motion';
 import React, { useMemo } from 'react';
 import ReactFlow, { MiniMap, Controls, Background, Edge, Node } from 'reactflow';
 import 'reactflow/dist/style.css';
+import { BotMessageSquare } from 'lucide-react';
 
 interface DataStructurePanelProps {
-  dataStructures: DataStructure[];
+  dataStructures: DataStructure[] | undefined;
 }
 
 const nodeTypes = {
@@ -32,7 +33,7 @@ export function DataStructurePanel({ dataStructures }: DataStructurePanelProps) 
         <PanelTitle>Data Structures</PanelTitle>
       </PanelHeader>
       <PanelContent className="flex-1 flex flex-col items-center justify-center p-0 min-h-[200px] overflow-hidden">
-        {dataStructures.length > 0 ? (
+        {dataStructures && dataStructures.length > 0 ? (
           dataStructures.map((ds, index) => {
             if (ds.type === 'array') {
               return <ArrayVisualizer key={index} data={ds} />;
@@ -46,7 +47,11 @@ export function DataStructurePanel({ dataStructures }: DataStructurePanelProps) 
             return <p key={index}>Unsupported data structure: {ds.type}</p>;
           })
         ) : (
-          <p className="text-sm text-muted-foreground italic">No data structures to display.</p>
+          <div className="text-center text-muted-foreground flex flex-col items-center gap-4 p-8">
+            <BotMessageSquare className="w-12 h-12" />
+            <p className="text-sm">No data structures to display.</p>
+            <p className="text-xs">Run code to see data structures.</p>
+          </div>
         )}
       </PanelContent>
     </>

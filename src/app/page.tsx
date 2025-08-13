@@ -38,6 +38,7 @@ export default function HomePage() {
   const { toast } = useToast();
 
   const visualization = useVisualization(algorithmData);
+  const { currentStep, controls, state } = visualization;
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -54,7 +55,7 @@ export default function HomePage() {
 
   async function handleVisualize(values: FormValues) {
     setIsGeneratingTrace(true);
-    visualization.controls.reset();
+    controls.reset();
     try {
       const output = await generateTrace({ code: values.code, language: values.language });
       if (output.trace.length === 0) {
@@ -84,29 +85,29 @@ export default function HomePage() {
     <div className="flex flex-col h-full bg-background text-foreground font-body overflow-hidden">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(handleVisualize)} className="flex flex-col h-full">
-          <PageHeader form={form} onVisualize={handleVisualize} />
+          <PageHeader form={form} />
 
           <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 overflow-hidden">
             <div className="lg:col-span-3 h-full overflow-hidden flex flex-col gap-4">
-              <CodeEditorPanel form={form} activeLine={visualization.currentStep?.line ?? 0} />
+              <CodeEditorPanel form={form} activeLine={currentStep?.line ?? 0} />
             </div>
 
             <div className="lg:col-span-6 h-full flex flex-col gap-4">
                <Panel className="flex-[2] flex flex-col">
-                 <DataStructurePanel dataStructures={visualization.currentStep?.dataStructures ?? []} />
+                 <DataStructurePanel dataStructures={currentStep?.dataStructures} />
                </Panel>
                <Panel className="flex-1 flex flex-col">
-                 <VisualizationPanel visualization={visualization.currentStep?.visualization} />
+                 <VisualizationPanel visualization={currentStep?.visualization} />
                </Panel>
             </div>
 
             <div className="lg:col-span-3 h-full overflow-hidden flex flex-col">
-              <StateInfoPanel currentStep={visualization.currentStep} />
+              <StateInfoPanel currentStep={currentStep} />
             </div>
           </main>
 
           <div className="border-t bg-background/95 backdrop-blur-sm">
-            <Controls controls={visualization.controls} state={visualization.state} />
+            <Controls controls={controls} state={state} />
           </div>
         </form>
       </Form>
@@ -116,7 +117,7 @@ export default function HomePage() {
 
 // Sub-components for better organization
 
-function PageHeader({ form, onVisualize }: { form: any, onVisualize: (values: FormValues) => void }) {
+function PageHeader({ form }: { form: any }) {
     const [isGeneratingCode, setIsGeneratingCode] = useState(false);
     const [isAiPanelOpen, setIsAiPanelOpen] = useState(false);
     const { toast } = useToast();
@@ -250,8 +251,8 @@ function PageHeader({ form, onVisualize }: { form: any, onVisualize: (values: Fo
     return (
         <Panel className="flex-1 flex flex-col">
         <StatePanel
-            variables={currentStep?.variables ?? {}}
-            callStack={currentStep?.callStack ?? []}
+            variables={currentStep?.variables}
+            callStack={currentStep?.callStack}
         />
         </Panel>
     );

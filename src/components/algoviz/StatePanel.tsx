@@ -4,13 +4,13 @@ import type { VariableState, CallStackFrame } from '@/types';
 import { PanelHeader, PanelTitle, PanelContent } from '@/components/ui/panel';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, BotMessageSquare } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { AnimatePresence, motion } from 'framer-motion';
 
 interface StatePanelProps {
-  variables: VariableState;
-  callStack: CallStackFrame[];
+  variables: VariableState | undefined;
+  callStack: CallStackFrame[] | undefined;
 }
 
 export function StatePanel({ variables, callStack }: StatePanelProps) {
@@ -32,8 +32,8 @@ export function StatePanel({ variables, callStack }: StatePanelProps) {
   );
 }
 
-function VariableDisplay({ variables }: { variables: VariableState }) {
-  const entries = Object.entries(variables);
+function VariableDisplay({ variables }: { variables: VariableState | undefined }) {
+  const entries = variables ? Object.entries(variables) : [];
   return (
     <div>
       <h3 className="font-semibold text-lg mb-2">Variables</h3>
@@ -71,7 +71,7 @@ function VariableDisplay({ variables }: { variables: VariableState }) {
   );
 }
 
-function CallStackDisplay({ callStack }: { callStack: CallStackFrame[] }) {
+function CallStackDisplay({ callStack }: { callStack: CallStackFrame[] | undefined }) {
   return (
     <div>
       <h3 className="font-semibold text-lg mb-2 flex items-center gap-2">
@@ -79,7 +79,7 @@ function CallStackDisplay({ callStack }: { callStack: CallStackFrame[] }) {
       </h3>
       <div className="space-y-2">
         <AnimatePresence>
-        {callStack.length > 0 ? (
+        {callStack && callStack.length > 0 ? (
           [...callStack].reverse().map((frame, index) => (
             <motion.div
               key={frame.id}
