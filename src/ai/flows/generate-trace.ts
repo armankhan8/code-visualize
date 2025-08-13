@@ -18,12 +18,12 @@ const GenerateTraceInputSchema = z.object({
 });
 export type GenerateTraceInput = z.infer<typeof GenerateTraceInputSchema>;
 
-const VariableStateSchema = z.record(z.string(), z.any()).describe("An object representing the current state of all variables in scope. It should be a map of variable names to their values.");
+const VariableStateSchema = z.any().describe("An object representing the current state of all variables in scope. It should be a map of variable names to their values. For example: { 'i': 2, 'current': 5 }");
 
 const CallStackFrameSchema = z.object({
     id: z.string(),
     functionName: z.string(),
-    args: z.record(z.string(), z.any()).describe("An object representing the arguments passed to the function. It should be a map of argument names to their values."),
+    args: z.any().describe("An object representing the arguments passed to the function. It should be a map of argument names to their values. For example: { 'n': 3 }"),
     returnValue: z.union([z.number(), z.string(), z.null()]).optional(),
 });
 
@@ -129,8 +129,8 @@ Produce a trace that captures the state at every single step of execution. This 
 For each step, provide:
 - \`id\`: A unique, sequential integer for the step.
 - \`line\`: The 1-based line number from the original code that is currently executing.
-- \`variables\`: An object representing the current state of all variables in scope. It should be a map of variable names to their values.
-- \`callStack\`: An array of objects representing the call stack. Each frame must have a unique \`id\`, \`functionName\`, and \`args\`. It should be a map of argument names to their values. Include \`returnValue\` when a function is about to return.
+- \`variables\`: An object representing the current state of all variables in scope. It must be a map of variable names to their values. For example: { "i": 2, "max": 10 }. If no variables are in scope, provide an empty object {}.
+- \`callStack\`: An array of objects representing the call stack. Each frame must have a unique \`id\`, \`functionName\`, and \`args\`. The \`args\` must be a map of argument names to their values. For example: { "n": 3 }. Include \`returnValue\` when a function is about to return.
 - \`visualization\`: An object for the UI. The \`message\` should be a short, simple, and clear explanation of what is happening in the current step, as if explaining to a complete beginner. The \`stack\` should represent the conceptual stack for the algorithm (e.g., showing operations for recursion).
 - \`dataStructures\`: An array representing the state of important data structures. For recursive functions, generate a 'tree' structure representing the call tree. For arrays, linked lists, or other data structures, represent their state at each step.
 
